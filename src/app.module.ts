@@ -8,6 +8,9 @@ import { AuthController } from './auth/auth.controller';
 import { LoggingMiddleware } from './middlewares/logging.middleware';
 import { TokenMiddleware } from './middlewares/tokenBasedAuth.middleware';
 import { ContentType } from './middlewares/ContentType.middleware';
+import { ConvertMiddleware } from './middlewares/convert.middleware';
+import { RequestDetailsMiddleware } from './middlewares/request-details/request-details.middleware';
+import { TimeStampMiddleware } from './middlewares/time-stamp/time-stamp.middleware';
 
 @Module({
   imports: [ProductsModule],
@@ -16,8 +19,8 @@ import { ContentType } from './middlewares/ContentType.middleware';
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
-    // consumer.apply(LoggingMiddleware).forRoutes("*");
-    // consumer.apply(TokenMiddleware).forRoutes('/health', "/token");
-    consumer.apply(ContentType).forRoutes('*');
+    consumer
+      .apply(RequestDetailsMiddleware, TimeStampMiddleware)
+      .forRoutes(AppController);
   }
 }
