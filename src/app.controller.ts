@@ -1,12 +1,19 @@
-import { Body, Controller, Get, Post } from '@nestjs/common';
+import { Body, Controller, Get, Post, ValidationPipe } from '@nestjs/common';
 import { AppService } from './app.service';
+import { UserService } from './services/user/user.service';
+import { UserDto } from './dto/user.dto';
 @Controller()
 export class AppController {
-  constructor(private readonly appservaice: AppService) {}
+  constructor(private readonly userservice: UserService) {}
 
   @Post('create')
-  create(@Body() data: any) {
-    console.log(data);
-    return data;
+  createUser(@Body(new ValidationPipe()) user: UserDto) {
+    this.userservice.addUser(user);
+    return { message: 'User created successfully' };
+  }
+
+  @Get('users')
+  getAllUsers() {
+    return this.userservice.getAllUser();
   }
 }
